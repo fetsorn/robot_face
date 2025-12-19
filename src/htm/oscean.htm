@@ -1,0 +1,88 @@
+ <h3>build</h3>
+
+<pre>
+git clone https://git.sr.ht/~rabbits/uxn
+cd uxn
+./build.sh
+cd ..
+git clone https://codeberg.org/fetsorn/pages@c75c49d99e Oscean
+git clone https://git.sr.ht/~rabbits/drifblim
+cd drifblim/
+mv ~/Downloads/drifblim.rom bin/
+cd ../Oscean/
+../uxn/bin/uxncli ../drifblim/bin/drifblim.rom src/oscean.tal bin/oscean.rom
+
+# i will call this step "generate"
+rm -rf tmp/
+rm -rf site/
+../uxn/bin/uxncli bin/oscean.rom
+</pre>
+
+ <p>NOTE: please remember to remove `tmp/` and `site/` before every run of oscean. tmp/ caches some pages and oscean will not regenerate pages unless you remove tmp/. site/ gets appended on every run of oscean, so you will get duplicated pages if you don't remove site/</p>
+
+<p> NOTE: the generate step will give warnings.</p>
+<ul>
+  <li> -- Orphan: for every page of level 1, that doesn't have</li> "parents"
+  <li> -- Duplicate diary:, TODO unknown</li>
+  <li> -- Unknown diary: TODO unknown</li>
+  <li> -- !! Redlink: for every broken link to a non-existing</li> wiki page
+  </ul>
+
+ <h3>generate</h3>
+ <p>main file is src/tables/lexicon. has schema: "level action name"</p>
+
+ <p>so "0 home" means "level 0, type simple"</p>
+ <p>and "1:now" means "level 1 (under home), type `:`"</p>
+
+ <p>there are five types, see oscean.tal::@page/build-module:</p>
+ <ul>
+  <li>- ` ` print</li>
+  <li>- `,` build-album TODO</li>
+  <li>- `;` build-portal TODO</li>
+  <li>- `.` build-both, TODO</li>
+  <li>- `:` build-archive, unique for now.htm</li>
+  </ul>
+
+ <p>when I want to add a new page to the site, I add a new line to lexicon. let's add a page called "renewal", it has to be under home, so, level 1. type is simple print: "1 renewal"</p>
+
+ <p>now, oscean will generate a file `site/renewal.html` with snippets from `src/htm/meta_footer.htm`, `src/htm/meta_head.htm` and `src/htm/meta_header.htm`.</p>
+
+ <p>NOTE: You might want to edit the meta snippets with your own metadata.</p>
+
+ <p>To fill page with content, oscean will look for file `src/htm/renewal.htm`. If it doesn't find the file, it will generate an empty page with just the meta snippets appended.</p>
+
+ <p>let's add the content file to `src/htm/renewal.htm`</p>
+
+ <pre>
+<p>Lead me to the ocean of your wisdom</p>
+ </pre>
+
+ <p>Now, `src/html/renewal.html` will have a text paragraph.</p>
+
+ <p>Let's say we want to add a date to this page</p>
+
+ <p>for this, we add a line to `src/tables/diary/00-04.tsv`. has schema: "date type imagenumber lexicon caption"</p>
+
+ <p>For dates the diary uses arvelie time format. To learn more about arvelie see wiki.xxiivv.com/site/arvelie.html. To calculate your own arvelie dates use https://git.sr.ht/~tjex like `arvelie 2025 -c 00I03` or `arvelie 2025 -c today`.</p>
+
+ <p>For now we will use the date 00I03, which means "April 26th of the first year".</p>
+
+ <p>Three types:</p>
+ <ul>
+  <li>- `-`, TODO unknown</li>
+  <li>- `+`, TODO unknown</li>
+  <li>- `.`, TODO unknown</li>
+  </ul>
+
+ <p>imagenumber refers to an image in `media/diary`. so if we use 001 here, oscean will look for `media/diary/001.jpg` and prepend it before the page content.</p>
+
+ <p>lexicon is the same name as in `src/tables/lexicon`</p>
+
+ <p>Caption is any text, it will be appended to the image.</p>
+
+ <p>this kind of reminds reminds me of the full-fledged-hledger series
+
+<a href="https://github.com/adept/full-fledged-hledger">by adept</a>
+<a href="https://github.com/fetsorn/full-fledged-hledger-nix">and mine</a>
+
+</p>
