@@ -1,0 +1,53 @@
+<!DOCTYPE html><html><head>
+<link href="../links/main.css" type="text/css" rel="stylesheet">
+<link href="../media/services/icon.png" type="image/png" rel="shortcut icon">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property='og:type' content='website'/>
+<meta property='og:site_name' content='XXIIVV'/>
+<meta property='og:description' content="By Devine Lu Linvega"/>
+<meta property='og:logo' content="https://wiki.xxiivv.com/media/services/rss.jpg"/>
+<meta property="og:title" content="wireworld"/><meta property="og:url" content="https://wiki.xxiivv.com/site/wireworld.html"/><meta property="og:image" content="https://wiki.xxiivv.com/media/services/rss.jpg"/><title>XXIIVV &mdash; wireworld</title></head><body>
+<header><a href="home.html"><img alt="XXIIVV" src="../media/icon/xxiivv_cursive.png" width="200"></a></header>
+<nav><ul><li><a href="assembly.html">assembly</a></li><li><a href="imperative.html">imperative</a></li><li><a href="concatenative.html">concatenative</a></li><li><a href="rewriting.html">rewriting</a></li><li><a href="functional.html">functional</a></li><li><a href="neural_nets.html">neural nets</a></li><li><a href="graphical.html" class="parent">graphical</a></li></ul><ul><li><a href="game_of_life.html">game of life</a></li><li><a href="wireworld.html" class="self">wireworld</a></li><li><a href="qu-ants.html">qu-ants</a></li><li><a href="orca.html">orca</a></li></ul><ul></ul></nav>
+<main><h2>Wireworld is a turing-complete cellular automaton that resembles simulating wires and transistors.</h2>
+
+<p>Wireworld uses what is called the <a href='game_of_life.html'>Moore neighborhood</a>, which means that in the rules above, neighboring means one cell away in any direction, both orthogonal and diagonal. </p>
+
+<iframe height='256' width='512' src="../etc/uxn5/index.html#r=f6ABRYAGN6AH_oAIN6AHxoAKN6APxoAMN6ACAIAiN6ABAIAkN6ABg4AgN6ABooCQN6ACJICAN2ACO2AC1GAD6oABYAQJAABXaXJld29ybGQKQ2VsbHVhciBBdXRvbWF0YQpCeSBEZXZpbmUgTHUgTGludmVnYQoyNyBBcHIgMjAySzUAAKAAlhYJIAAWoAABEAggAA6gAwCBgPsTHCAAA2AA4ABgA7WAlhYgAAEAgJQ2oAAZKyAAM4AAEICWFoABCoAACBqPgJI2gAM_gJSABRgnJ2AAnhRPCSAABCIiAgADBQJgAJdgAd8AgiQPAwaAAQkgAAWAAWADUQaAAoELBgJgA0UGgAOBFxoDYAM5BoAFCSAAB2ADC6AAlhcCAICCNgaAIAmAjwQC-AaACIEJBgF2AoABiQODSwIFgAKCCwUCYAL5gASCFwUDYALtgAiAI0oDYAFHAgAEoAAABSQEgGA_OKAFpjhsYP_tFWygBY6ALDegIAAGgCUTj6BAAAaAFBMGzyZg_9CvFGAASY-AAAggABagAACAMD-AKDeDCBMqN0bAL1dPb6AQADgVAYog_8giQoAGILkioAJ4NKACwTSvOKACeDWgAABvOaACwTVsBiAAAwMDbIPoBwIigAJsBoACgwsdAWwGgAEJIABhAsAAJoABGWD_UqAAATmUgAMJDEEhgwYAFIENAyZg_zaHG4MVAwFg_yCUMS_PgAIIT4ABCB0GGAFsAwNsoAEmF6AACCaAKDeAKjegBY6ALDegAS8XoAIvF6ADLxeA64DoKheAKjeAAKABLhegAC4XAQYg__MCbKAlpqAFpqAAACc1ISGqIP_1IiJg_rqEMgAYgFACgC4Xg1QpCACgAAAmoAJ4NDgUj4AACCAAFiagAD88gDA_gCg3JoA2P4AqN0bAL1dCgEor1iIibIABoBAQYP5kgAGgEQ9g_lyAAqASD2D-VIADoBMPYP5MgAGgFBBg_kSAHxMRYP48gAGgEhFg_jSAAaATEWD-LIMfKCSAAaAVEGD-HIABoBYQYP4UgAGgFw9g_gyAAaAYDmD-BIABoBkNYP38gAcDDGD99IAXAwtg_eyAFwsLYP3kgAGgGgtg_dyALwMKYP3UgA8DCmD9zIA3Awlg_cSAPwMIYP28gEcDB2D9tIBfAxFg_ayAXwMSYP2kgF8DE2D9nIBnAxRg_ZSAdwMVYP2MgFcDFWD9hICHAxZg_XyAhwMWYP10gG8CFmD9gP8DGRdg_YD_BBkYYP1cgKdCGWD9VGyAAZCAAISAMD-gBZY4gCw3oAAogCg3oAAIgCo3oAEvFwgEEWwGgAAQCSAAAgJsgAARgEBgABGAkjaAEjOAlIAFB6BAABAYoAWGgTwAAIE8EQCAKjeALxdsgMDg8PjgEAB8_oAAAnwAZoIABwBGZnZ-dmZG" style='border:0;width:512px;height:256px' allowfullscreen></iframe>
+
+<h3>Rules</h3>
+
+<ol>
+	<li><kbd class='wire head'>head</kbd>, becomes <kbd class='wire tail'>tail</kbd></li>
+	<li><kbd class='wire tail'>tail</kbd>, becomes <kbd class='wire conductor'>conductor</kbd></li>
+	<li><kbd class='wire conductor'>conductor</kbd>, becomes <kbd class='wire head'>head</kbd> with 1 or 2 <kbd class='wire head'>heads</kbd> neighbors.</li>
+</ol>
+
+<img src='../media/refs/wireworld.jpg'/>
+
+<ul>
+	<li><a href='../etc/wireworld.tal.txt' target='_blank'>view source</a>, uxntal</li>
+	<li><a href='https://www.quinapalus.com/wi-index.html' target='_blank'>documentation</a></li>
+	<li><a href='https://web.archive.org/web/20170827214331/http://karlscherer.com/Wireworld.html' target='_blank'>logic gates</a></li>
+	<li><a href='https://en.wikipedia.org/wiki/Domino_computer' target='_blank'>domino computers</a></li>
+</ul>
+
+<style>
+	.head { border-color: #ee6262; }
+	.tail { border-color: pink; }
+	.conductor { border-color: #7171ff; }
+</style>
+<ul></ul><p><b>incoming: </b><a href="qu-ants.html">qu-ants</a> <a href="2024.html">2024</a> <a href="2022.html">2022</a> <a href="qu-ants.html">qu-ants</a> <a href="2024.html">2024</a> <a href="2022.html">2022</a> <a href="qu-ants.html">qu-ants</a> <a href="2024.html">2024</a> <a href="2022.html">2022</a> <a href="qu-ants.html">qu-ants</a> <a href="2024.html">2024</a> <a href="2022.html">2022</a> <a href="qu-ants.html">qu-ants</a> <a href="2024.html">2024</a> <a href="2022.html">2022</a> </p></main>
+<footer>
+	<a href="uxn.html"><img src="../media/icon/uxn.png" alt="Uxn Powered"/></a> 
+	<a href="ethics.html"><img src="../media/icon/3arrows.png" alt="NoNazis!"/></a>
+	<a href="devine_lu_linvega.html">Devine Lu Linvega</a> <span> &bull; 2008-2025</span>
+	<div class="right"><a href="about.html#license">BY-NC-SA 4.0</a>
+		<a href="https://creativecommons.org/licenses/by-nc-sa/4.0" target="_blank"><img src="../media/icon/cc.png" alt="CreativeCommons"/></a>
+		<a href="https://webring.xxiivv.com/" target="_blank"><img src="../media/icon/rotonde.png" alt="Webring"/></a>
+		<a href="https://merveilles.town/@neauoire" rel="me" target="_blank"><img src="../media/icon/merveilles.png" alt="Merveilles"/></a>
+	</div>
+	<hr/>
+</footer>
+</body></html>

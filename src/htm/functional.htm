@@ -1,0 +1,48 @@
+<h2>Functional languages rely on first-class functions, anonymous functions and immutability.</h2>
+
+<img src='../media/refs/chine_nual.png' style='width:130px;float:right;margin-left:30px'/>
+
+<p>A programming paradigm in which function definitions are trees of expressions that map values to other values, rather than a sequence of imperative statements.</p>
+
+<h3>Fizzbuzz, in <a href='heol.html'>Heol Lisp</a>.</h3>
+
+<pre>
+(define print-ln
+	(lambda (s)
+		(and (print s) (print '\n))))
+
+(define fizzbuzz
+	(lambda (n f b)
+		(if (< n 101)
+			(if (and (eq? f 3) (eq? b 5))
+				(and (print-ln 'FizzBuzz) (fizzbuzz (+ n 1) 1 1))
+				(if (eq? f 3)
+					(and (print-ln 'Fizz) (fizzbuzz (+ n 1) 1 (+ b 1)))
+					(if (eq? b 5)
+						(and (print-ln 'Buzz) (fizzbuzz (+ n 1) (+ f 1) 1))
+						(and (print-ln n) (fizzbuzz (+ n 1) (+ f 1) (+ b 1))))))
+			())))
+
+(fizzbuzz 1 1 1)
+</pre>
+
+
+<h3>Fizzbuzz, in <a href='lisp.html'>LISP 1.5</a>.</h3>
+
+<pre>
+(LETREC main
+	(main λ (INPUT)
+		(loop (QUOTE 1) (QUOTE 100)))
+	(loop λ (x y v)
+		(IF (LEQ x y)
+			(loop (+ x (QUOTE 1)) y (fizzbuzz x))
+			(QUOTE Completed)))
+	(fizzbuzz λ (n)
+		(IF (EQ (% n (QUOTE 15)) (QUOTE 0))
+			(WRITE (QUOTE FizzBuzz))
+			(IF (EQ (% n (QUOTE 3)) (QUOTE 0))
+				(WRITE (QUOTE Fizz))
+				(IF (EQ (% n (QUOTE 5)) (QUOTE 0))
+					(WRITE (QUOTE Buzz))
+					(WRITE n))))))
+</pre>

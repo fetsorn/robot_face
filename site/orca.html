@@ -1,0 +1,413 @@
+<!DOCTYPE html><html><head>
+<link href="../links/main.css" type="text/css" rel="stylesheet">
+<link href="../media/services/icon.png" type="image/png" rel="shortcut icon">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property='og:type' content='website'/>
+<meta property='og:site_name' content='XXIIVV'/>
+<meta property='og:description' content="By Devine Lu Linvega"/>
+<meta property='og:logo' content="https://wiki.xxiivv.com/media/services/rss.jpg"/>
+<meta property="og:title" content="orca"/><meta property="og:url" content="https://wiki.xxiivv.com/site/orca.html"/><meta property="og:image" content="https://wiki.xxiivv.com/media/diary/582.jpg"/><title>XXIIVV &mdash; orca</title></head><body>
+<header><a href="home.html"><img alt="XXIIVV" src="../media/icon/xxiivv_cursive.png" width="200"></a></header>
+<nav><ul><li><a href="assembly.html">assembly</a></li><li><a href="imperative.html">imperative</a></li><li><a href="concatenative.html">concatenative</a></li><li><a href="rewriting.html">rewriting</a></li><li><a href="functional.html">functional</a></li><li><a href="neural_nets.html">neural nets</a></li><li><a href="graphical.html" class="parent">graphical</a></li></ul><ul><li><a href="game_of_life.html">game of life</a></li><li><a href="wireworld.html">wireworld</a></li><li><a href="qu-ants.html">qu-ants</a></li><li><a href="orca.html" class="self">orca</a></li></ul><ul><li><a href="orca_reference.html">orca reference</a></li><li><a href="orca_tutorial.html">orca tutorial</a></li></ul></nav>
+<main><figure><img alt="Orca x Dotgrid" src="../media/diary/582.jpg"><figcaption>Orca x Dotgrid<span class="right">13A12</span></figcaption></figure><h2>Orca is a livecoding language and virtual machine.</h2>
+
+<img src='../media/generic/orca.hello.png' style='width: 240px;float:right' class='nodark'/>
+
+<p>Orca is a two-dimensional <a
+href='https://esolangs.org/wiki/Esoteric_programming_language'
+target='_blank'>esoteric programming language</a> in which <b>every letter of
+the alphabet is an operator</b>, where lowercase letters operate on bang,
+uppercase letters operate each frame. </p>
+
+<p>If you wish to <a href='orca_tutorial.html'>learn how</a> to use Orca, watch
+a <a href='https://www.youtube.com/watch?v=ktcWOLeWP-g'
+target='_blank'>tutorial</a>, print a <a href='orca_zine.html'>zine</a>, or ask your questions in the <a
+href='https://llllllll.co/t/orca-live-coding-tool/17689'
+target='_blank'>forum</a>, <a href='https://discord.gg/F7W98pXKd7'
+target='_blank'>chatroom</a> or <a href='https://lists.sr.ht/~rabbits/orca'
+target='_blank'>mailing list</a>.</p>
+
+<h3>Playground</h3>
+
+<p>This little playground allows you to try some of the examples below. It will
+not play sounds, or send signals out, but it's an excellent place to try Orca
+for the first time. Use <kbd>ctrl ,</kbd> to speed up, <kbd>ctrl .</kbd> to
+speed down, <kbd>ctrl h</kbd> to toggle the guide, and <kbd>ctrl arrows</kbd>
+to drag the content of the selection.</p>
+
+<iframe src="../etc/uxn5/index.html#r=f6ABpIAGN6APdoAIN6AP5oAKN6APxoAMN2ANGGAMq6ACqIAiN6AByIAkN2ADwKAVJhegABAmoABYOKAC9TUmoAx4NaAAMDigCs01gEcwoABAOaAHvTWASTCgAAg4JqAMfjUmoArTNSagAvs1oAfDNWAGvWAE0mAK_2AGQaADWICAHzegA96AkDegCjOAIDdgCRWAFxYgAAegBIOAEDcAoAKcgAZ_AE9yY2EKQSBMaXZlY29kaW5nIFBsYXlncm91bmQKQnkgSHVuZHJlZCBSYWJiaXRzCjcgRGVjIDIwMjUAAYMpyQIGDyoBbggvDyoBDQhGDyoBbwh_DyoBcwjdDyoBcQkhDyoCLg80AWkMug8qAWMJLg8qAXYJig8qAXgJJg8qAS9yCdQPKgAICc8PKgJKDzkBLAqIDyoBLgp5DyoAIApHDyoADQpmDyoCVA8vAWgGRw8qAmQPPgFhC8APKgAbC7oPKgCdIAAFIqD__2yACzOgAeS0J6AABDi0oAAAKSAABiMjISE0bKAABjiqIP_qIiI0lCD_3YItQhIWBoAgCiAACwJgBdWgBIOAEDcAYAAjAKAFIBNsoAUbE6ADTZQGIAAKAiJg_-qAAEAAIGAABCFA_-qgAAWBgPsTMWyAFBUCgAEGgAAJIAACAmwGgPUToAAAgCg3gAV_KjegAAWAAWAE9yAAA0AABqAqAmAE1qAHvTSAKDY5gAM_GYAgYATIAQYg__YCbLmgAAMrIAAWYP9-JqBqWTgUYP-XIaog__KAAGD_piIibGxvYmJ5Lm9yY2EAgII2JmD_BqEdIAANIgeA8BwgAAhgCLoCAC4iAAKPgPEcYAAGT2ARB2gCAAaAEQkgAASgAPxsBoAhggoEBGwGgEGBFQX4AGwGgIGBIAAIgAoAEIIrBP9sBoAggjYEAWwGgECBQQD_gCsAgIFMHgEAbKAAAGyAQWAJqaAAlhYGgPkTJqAAASggAAomoAGABxtAIgAigJQ2gEkwoAAIODmABD8dIAAhgJI2oAAQgPoOoAAGOwYgAANgCJUGgAEJgAkVBhgiAGAAD2AHkmAIowAiYAAEYAefAIQyA4M_gJSCPBcEPz1soABLEKAATBA6gAgzoARsgAI3bACAAAUqWQKgBHuCDiUkAAAAVS6AEhZgCGYAYP_MYP_kgEwQgAAGgFIRwACP4ABLUHqAS4EQKlERZsBTce-gKlk4FIDwHCAAEe-AAO-galk4FAYYoCCJODQuYQGKIP_VYiKABia9ImAAf2AF7YACMCGAAjGgAAARQAKhgCI2JoADPwOABBmASxGAAT-AXBwBH4AABIAwPzigAAQ4gEcxgCQ2JoAEPwOAAxmATIEkAEyEJAVAPziASTGA1YDdAzqARTGK5gEFU4XmJWpZLqABAhNsgAAgAAFsoAD3E6AAEIAoN4AkNqAAIDmAKjegoC4XgBMEKjfgAACB9oMhgPAGhe9hYAAfAoDRC_QigCo2oAAQOIAqN4DhKdkiYoAEECAAl2wnYAXSIABsJqAqWTgUj4ACCSAAQ6BqWTgUBoAuCCAAF4KyMKAhuTiALDeAD08cAYAvFyJsAkKgBwM8HSAAC6AkmYAsN6ADLxdsgCg2oAAIOIAoN2yBQpM7jhsBoASAUxGABJCAAAgEEUD_CYAiNqACACqC9gcgoAAAJoCEP4C_AqAAIIBfBCagAA88gJeEEkQqN4AqNoBJMKAAMDkqIAAXpjigH104NJSAA2ABSqAALxchgAFgAVUhqiD_tCIioABAgCg3oAFAgCo3oA9FgAJAATqAUzCA9xCvoAABORSAKgggACfvoABLEIMMAhrvIYIVABGBFQA4giIOBGKAAGxigAFsgA4zoLl5gL8ZIAAMgQEwoAAAKSAAAgNsgAQYiiD_5iKA_2yFIAAHghQE8gNswACCNQIJD1iCKArzIk9sAQEwBIAYF4ACJACAGBdsJ2D_oAaA_wggAAgGYP_hgAAHEQJg_7GPMcFBTzFPAYGELRIQgBgXQAAuoBAAwAAGgCAfgHkYgpAhD5CAARkHEZAgAAQGYP-gQQIBiiD_3SJPIAABbKAAAIAoN4AFGyo3gAGgB_sVYP9pD6AIAIHPCqAufAUMBAJgAAuAMHbuIkJsgA4TgAAEgEA_oCG5OIAsN6ABLxdsgPkTlAYgAAMCImxg_-AhQP_xJqAAZDtgAAgmoAAKO2AAAKAACrs6OYAwGGD_wAJsYP0OYPwkYPw8YPp_YAI0gA9gAlhA_ESATxCAThCAAASgAEsQOgWAAAQ4IYBNMIkQCWD6v2D80GD75qCAVAYFYAAaQAM7hAs7DmD6KmD8zWAB4YAAQPpagKg3oAABgKo3rwKAGBOgCLSArDeAoxYgAAJibKAKAIkgAAkiQ8AAREFA_-LviXYPoGpZOBXgAQB4AkD_x6AABYVJDYBMEIAAgEsQgAAnAwcEjTMLgK43AYog_-MioAkggwsq0iJA-cAKoIAPF2xgAAWALkAC-6Cq2SaATTOAUBABgE4Qj4BPEAGATRAGz42CAxRgACSATwfkIkKACmAAGIBbDNAioA9dgKg3gAwyJzmAkS6uN2yAAKCq2aGA-jM1bID1MqCq2YBNMAeAFhMvqiAABiIiYkD7uZQGgAoJIAAKAoHwAyFA_-ST8QMhQP_JgKUGVaAjLoBNMI6TCIAjCQwEAoAJE4W_BAAGgE0Qjr0EFYBPEE-OZIDQNcsibIAAMAkgAANg-k2AAJABBBFg-xoAgCA2oAozKCAACaAKM4AgN0AAS6AKQ4AgN2AAaUAAP4MLGvobQABaoAAAgAIxbIABEIAECiAAAWyA_0AAD4AOATwLgQ4OAUAAAIABEBiAARGgAAARgA0OJTKgAAg4gCg3gCEygCo3gm0QKQGgB_sVoA4QoAABEDtA_UWAWQEoN4BfMio3oCGpgCw3oAEDEBwBgC8XbIAOHAaABAggAFyAAgggACtgAANAAd9gAGEgAAIibGAAcIEHC6-ATTAFGA8YT2-AT4IIBUAA62AAPIMkAEuCLAH98I4nCWAAw0D-PAJgACeBUIY-EX8GgE4QGICACyAAA4AAbAeATYENCGwGgFAQGIBMEIUXBU8QGIBLEIAYAE6AFAAcgCADCiAAFIAxAwsgAAyAIREKIAAEIoABbCKAAGyATTBAAAmA8wVLMEAARQaCSwMCImwHgEaB1gMmQAAthhcCgYBOgFCJIQMHAYBNgxQMgE0wJCaATzApIAADIoDBGTGATTGgAAQRYPk1QABOBiAAAgJsBoAgGYBfgMsQAoAugBATgFAQAYBOEI-ATxCASRyAAAfPgAAEoABLEDoFgAAEOKBqWTgVAYog_-UiQoAGB9YiYPjnQPZugLYBKDeAvEQqN4AAgIA2oAzWKI-AQD-gIYk4gCw3QUbAL1fgB_tVgE0wgE8wqCAAAyQ5JiKAAAVg-2WAAARA-19g_v1gAB2gA1igDNaDQCEMJCKAgDdA_6GAgxZgABMAgE8wAYACM2ygAAChgPozQP7ahMUPCAkgAA2g_wBg_fyALmD_IoDZBwoJIAAFYP_SgOUADYILAMaA8QAbghcAj4H9HAkgAAigAQBg_cQCbGD-6qABAED9uaCqWYAnMyEmgO0QNKAuLiggABUmwBCv4CpZeFWAFA0UBmAABiD_3SKAAKCqWYCLIBVsoKpZlAYgAAMCImyAGBchQP_xoCm5gCw3gEBgABKgDYEKBpI2gAczgJSABQWgAACAKDeABSwqN4AvF2yAwODw-Pz-__jYjAwGBgAAoADGFqAAxRaAYD8-oADEFoDAPz6AIjOBCgsEP6AAwxYmOD6gAMKBIBWAwDaAoD8-gA8zbKAAACaAUD8-JoADgDg3ACaA7TMmgAE_Pj6A8bMCbIggAA0HGWD_2BgEAZsaGRhsAmygDmyAqDegAAKAqjegDlqArDegDmCBBQpmgKw3gKI2HYABDYBXAYAIga8ACoG1Hgw3bC50aGVtZQAgAA6AAASAJJsaGaAgZTgUbAaACQqNFIkiRYAgGWwGgDAIIAATgAAEoB_lOBSAAxoGIAADAoB_bAKAAGwmigwEGQ8FBk8LIAACImwPiiAABANPGWwDTxhsJqBqWTgUgC6APgwigCoFBcAWr-AqWXhVgBcCFWwvgh8Cb8AQhxUDgC4FBYkQTGxPcmNhAFZpZXcARWRpdABQbGF5AFNlbGVjdABDdHJsK2ggdG8gdG9nZ2xlIGd1aWRlLgAuc25hcmYAQU91dHB1dHMgc3VtIG9mIGlugA0DAGD3R4GrAcAHgo0Gr6AAATnAAYaaABSE6wHvIYibARQGhBcSBIBBGYAaCw8YT2D-qW-gAEsQOIraAEKEeQlkaWZmZXJlbmNliIAB9sbAQ4AHigwEGU9g_iWQgwBDhP0FbW9kdWxvgH8HZnJhbWUAYPaK_wYvgAIwgADvlYQEiBg7gACciQmIGLs6OQNPYP2ZkIsIREJhbmdzIG9ujowB9bqrjI2LhqcOOrs6OaAAACigKi4FDAQCkIkTRU1vdmVzIGVhc3R3YXJkIG9yIGKAmwMAYPUxgYgSgFEQAYBLEAggAAShQP08gCoFBYrLAEaCyxZpZiBpbnB1dHMgYXJlIGVxdWFsAGD07YnMAK-Nxou6AAiXqR9HV3JpdGVzIG9wZXJhbmRzIHdpdGggb2Zmc2V0AGD0g4ppA--gAAOKagWAAASgH-WBBwQ476AAApIdAAGAJggASxA6OIA5M--Nr4REDAaAAAgYgACAAAfvITiJwgAHgUAAAIq8FwGKIP_TImJsSEhvbGRzIHNvdXRod2FyZITMAwBg88OKv4CDADiBtwBvgQqJTgpsSUluY3JlbWVudJJMAHaMTJPGAO-GZoTZAhjvIYnPAAaE8gcEgEEZgBoLD4H6BpsaGU9g-r2QmwtKT3V0cHV0cyBub3KM5QHy3Y7lipkJBoBKCSAAAwJibIL3ACaJrwWAEwgg_-eKbxxLUmVhZHMgbXVsdGlwbGUgdmFyaWFibGVzAGDyboxuAAGKbYVXBwCAAAfvITivi_oFLgggACAGhX0DVRgQ747xCgJiAYog_74iYmxMhPoNc21hbGxlc3Qgb2YgaW6AEgMAYPHho4wB7yGLhYP8EASAQRmAGgsPiwwEAk9g-UBvjooBbE2EgQVwcm9kdWOKgABgwEOABBpPYPjCkH0cTk1vdmVzIE5vcnRod2FyZCBvciBiYW5ncwBg8OOB_QigAFIQCCAACSaAuwc5QPjsgCoFBYrCHU9SZWFkcyBvcGVyYW5kIHdpdGggb2Zmc2V0AGDwnYrCA--gAAKSwwUBgAAEOO-V4oDqBABLEDo4iemQ0wtQV3JpdGVzIGVhc3SC04KYAwBg8BCKjJWLloYKBoAACBiAAIAAB--BegM4wBIvgdkHAYog_-kC7yGJngcFBZsaGYAABIKmi6cFUVJlYWRzhJ0QcyB3aXRoIG9mZnNldABg72WKqgPvoAADkqsFgAAEITjvlcqA0gcASxA6OIA0M53Wg9QFJDkhgBszgeUDoAAAOInSAAeBUAAAisuA_AzSImJsUk91dHB1dHMggNELb20gdmFsdWUAYO6YisyVhgHvIYlrAAaE4xIEgEEZgBoLD4sMBGD1pk9g9fVvgaiJhB1sU01vdmVzIHNvdXRod2FyZCBvciBiYW5ncwBg7haBgQuAUhABgEwQCCAACSaB6QZA9hyAKgUFikcKVFJlYWRzIGVhc3SCRgFwZYDPAwBg7dCMxwACk8eV4Q8GgAAIGIAAgAAH7yE4wBIvgewLAYog_-0CmxoZgAAEgBYAEIdSkOgBVUKA1Rcgb24gRXVjbGlkZWFuIHJoeXRobQBg7SyMo5OJAe8hiWeJoAcvgAIwgADPOIDGHUeAAE86gADPuzo5RIAATziAAE8rgAEJoCouBQwEApCeHVZSZWFkcyBhbmQgd3JpdGVzIHZhcmlhYmxlAGDsjZuei5YHBoAuCCAANweBBgEPBIS8BoBVGBFibAOHDgAQkIkeImJsV01vdmVzIHdlc3R3YXJkIG9yIGJhbmdzAGDsAoGKCKAAURAIIAAIJoDsBkD0DIAqBQWKzwFYV4LFA29wZXKB1A1pdGggb2Zmc2V0AGDrvIrQA--gAAKK0YWzAwAEOO-N74TRAAGA2ggASxA6OG8hwBCHPoyNBllPdXRwdXSI0oKXAwBg6zCKi41sDAaAWQkgAAMCYmxvISaKnAQiCCD_64r3ClpUcmFuc2l0aW9uhvwLdG8gaW5wdXQAYOrCm22E-ADvgNcAOIoSiuMABoSGEASAQRmAGgsPBGDyZ09g8g5vgTqKlhEqQmFuZ3MgbmVpZ2hib3JpbmeEnAVzAIAuBQWCvBEjQ29tbWVudHMgbGluZQCvwBKD2gkASxCAURAZOG8hhBIAJoKtICMIIAAFIaog_-ciImw6U2VuZHMgbWlkaSBieXRlcwChr4myhNwIgJAdoB2yFWHvkR0DAYAMGosaAwaAVxOM7wOAJBoYgVAGnTgUGIBXE4tNB2DxPIBFE2FvkYAaBoAACBgBgCQToC4ACSAAAiJsYOkoIAAJwAEvgfACbMAHgggJoAAAoAAAQOmlO4LbBHBpdGNogdwCAK8hkdsB7yGKFxEGgC4JIAADImJsYOjFIAALIm-FZABvhGWY2goEAYAMGhiAGBdsL4KCCmhleGFkZWNpbWFskYiMgAAHhYCIigA6k4qExgOADxwEhwsCgEAfgYMAIoKDBXN0cmluZ4F-AHOMf4HvDAJibO9g7lVg59IgAAqP8RFA7m4kTG9hZHMgb3JjYSBmaWyNx4dHAw1g54qSR0yAUTABoKpZQOk7ImwPZA_eEGIQ7hF4EboSIhLmEy4TyhQ6FMUVRxXFFgoWmRdBGBQYkhjaGXsaGhqnGuobeBviHJ8fDBzeHboePR7BAIUAGQoMAQMFBggKDA0PERIUFhgZGx0eICIkJScphiMZCQsAAgQFBwkLDA4QERMVFxgaHB0fISMkJiiGR6MJCAECAwQFBgcICYR-GAsMDQ4PEBESExQVFhcYGRobHB0eHyAhIiOhHyUwMTIzNDU2Nzg5YWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXofW74BBR7VHK4fHYZJARyVhRkAVZBfAxzwHcyGdzMPgxAEEIMREBGZEd0SRxMHE1QT7RRcFOkVahXnFi0WuhdlGDIYtBj6GZ4aPRrIGw4bmhwIiLUzD3sP_BB7EQgRkRHVEj8S_xNME-UUVBThFWIV3xYlFrIXXRgqGKwY8hmWGjUawBsGG5IcAIb1BwAAABgYGBh-gAQAAIEAAGaAD4ATAGaCDwcAAAA4fHx8OIUNwgsICRg8PDwYGBgAGBiB_wNmZmYkiv8DbGz-bIEDgS0KGHzGwsB8BgaGxnyDMQgAwsYMGDBgxoaC_wk4bGw4dtzMzMx2gf8DMDAwYIn_AgwYMIEAARgMgv8CMBgMgQABGDCF_wRmPP88ZoiiARh-hGuHE4cwAQD-j9eFMQECBoCfAcCAgv8JPGbDw9vbw8NmPIP_Ajh4GIEAAH6C9gF8xoIuAMaDUwl8xgYGPAYGBsZ8g78IHDxszP4MDAweg3oDwMDA_IcfBzhgwMD8xsbGhC8C_sYGgH8BMDCD3wB8gBqHH4APBX4GBgYMeIm5h_CDD4Tugc0DMBgMBoX-AH6BAoT_gRuA8YVvAwwYGBiGUAd8xsbe3t7cwIPPBRA4bMbG_oCwgv8J_GZmZnxmZmZm_IL_CTxmwsDAwMDCZjyC_wH4bIAcA2ZmbPiD_whmYmh4aGBiZv6JDwJgYPCHPwTexsZmOoL_gPqBboNvATwYgwCDXwEeDIAAA8zMzHiC_wnmZmZseHhsZmbmgv8B8GCBAIVvBcPn___bw4AAg18E5vb-3s6GzwB8gWsCxsbGg--B34BDg5-DHwTW3nwMDoX_gOODbwZ8xsZgOAwGhT8C_9uZia-EXoRfgYoEw8NmPBiHDwTb2_9mZoQfBWY8GBg8ZoSvgiuG_wn_w4YMGDBgwcP_gv8BPDCDAINvCQCAwOBwOBwOBgKDHwAMgwCBjwIQOGyD948FBP8AADAwg5aIJAZ4DHzMzMx2gu8D4GBgeID-AGaD7wcAAAB8xsDAwIT_BRwMDDxszIYvgR8A_oYfCThsZGDwYGBgYPCFhwB2gC4EzHwMzHiCXwFsdoBfAOaC_wMYGAA4gP6E_wQGBgAOBoEAAWZmgPIH4GBgZmx4eGyEL4Ishi8FAAAA5v_bgACF9wDcgL4BZmaHv4AAhs-CHwB8haKEnwEMHoM_AXZmib8EfMZgOAyE_wkQMDD8MDAwMDYchf-B3gHMdoXvBsPDw8NmPBiIDwLb2_-Gj4AcAjxmw4W_gZ4Exn4GDPiC4gb-zBgwYMb-gu8EDhgYGHCA8wAOgv-E_gAYg1-AG4AjARhwg8wA3IX3jwgA_4sAiSsPAQEAAAcPDw_Pzm0HDx8f34AfDoCAgIAAAMCAwMDAwIDA4IEmAgcPD4AtCAYIEBF_OCAA_oBUB394_gEA8PjAgP8YgMDA4MAAAIBAICAPDw8HAwAAABEREQgEA4N_CvwQAJiY-PAAA-wQgFWA9AMgICBAgAg"
+style='outline:1px solid black;border:0;width:680px;height:456px;clear:both' allowfullscreen></iframe>
+
+<p>If you'd like to use webMIDI, try <a href='https://hundredrabbits.github.io/Orca/' target='_blank'>this</a>.</p>
+<h2>The Orca operations Manual</h2>
+
+<p>The base operators are present in every version of Orca, no matter the platform:</p>
+
+<ul class='operators' style='columns:2; width: 800px'>
+  <li><code class='arithmtcs'>A</code> <b>add</b>(a; b): Outputs sum of inputs.</li>
+  <li><code class='arithmtcs'>B</code> <b>bus</b>(a; b): Outputs difference of inputs.</li>
+  <li><code class='arithmtcs'>C</code> <b>clock</b>(rate; mod): Outputs modulo of frame.</li>
+  <li><code>D</code> <b>delay</b>(rate; mod): Bangs on modulo of frame.</li>
+  <li><code class='cardinals'>E</code> <b>east</b>: Moves east, or bangs.</li>
+  <li><code>F</code> <b>if</b>(a; b): Bangs if inputs are equal.</li>
+  <li><code class='readwrite'>G</code> <b>gen</b>(x, y; len): Writes cell at offset.</li>
+  <li><code>H</code> <b>hold</b>: Holds south operand.</li>
+  <li><code class='arithmtcs'>I</code> <b>incr</b>(step; mod): Increments south operand.</li>
+  <li><code class='couplings'>J</code> <b>jumper</b>(val): Outputs north operand.</li>
+  <li><code class='variables'>K</code> <b>kat</b>(len; in): Reads multiple variables.</li>
+  <li><code class='arithmtcs'>L</code> <b>less</b>(a, b): Outputs smallest of inputs.</li>
+  <li><code class='arithmtcs'>M</code> <b>mul</b>(a, b): Outputs product of inputs.</li>
+  <li><code class='cardinals'>N</code> <b>north</b>: Moves north, or bangs.</li>
+  <li><code class='readwrite'>O</code> <b>read</b>(x, y; read): Reads operand at offset.</li>
+  <li><code class='readwrite'>P</code> <b>push</b>(len, key; in): Writes east operand.</li>
+  <li><code class='readwrite'>Q</code> <b>query</b>(x, y; len): Reads cell at offset.</li>
+  <li><code class='arithmtcs'>R</code> <b>rand</b>(a; b): Outputs random within inputs.</li>
+  <li><code class='cardinals'>S</code> <b>south</b>: Moves south, or bangs.</li>
+  <li><code class='readwrite'>T</code> <b>track</b>(key, len; in): Reads east operand.</li>
+  <li><code>U</code> <b>uclid</b>(step; max): Bangs on Euclidean rhythm.</li>
+  <li><code class='variables'>V</code> <b>var</b>(write; read): Reads and writes variable.</li>
+  <li><code class='cardinals'>W</code> <b>west</b>: Moves west, or bangs.</li>
+  <li><code class='readwrite'>X</code> <b>xwrite</b>(x, y; in): Writes operand at offset.</li>
+  <li><code class='couplings'>Y</code> <b>yumper</b>(val): Outputs west operand.</li>
+  <li><code class='arithmtcs'>Z</code> <b>zlerp</b>(rate; target): Scale south operand.</li>
+  <li><code>*</code> <b>bang</b>: Bangs neighboring cell.</li>
+  <li><code>#</code> <b>comment</b>: Holds a line.</li>
+</ul>
+
+<p>The special operators make use of a platform's devices, here are the suggested special operators:</p>
+
+<ul class='operators'>
+  <li><code class='readwrite'>$</code> <b>self</b>(cmd): Send a command to Orca, or load external file.</li>
+  <li><code class='cardinals'>:</code> <b>midi</b>(ch oct note velocity*): Send a <a href='midi.html'>midi note</a>.</li>
+  <li><code class='cardinals'>!</code> <b>midi cc</b>(ch knob val): Send a midi control change.</li>
+  <li><code class='cardinals'>;</code> <b>pitch</b>(oct note): Send pitch byte out.</li>
+  <li><code class='cardinals'>/</code> <b>byte</b>(high low): Send a raw hexadecimal byte.</li>
+  <li><code class='variables'>=</code> <b>play</b>(ch oct note velocity*): Play note with built-in synth.</li>
+</ul>
+
+<style>
+  .operators li code { padding:0px 4px; border-radius: 2px }
+  .readwrite { background:#72dec2; color:black }
+  .cardinals { background: #111; color: white; }
+  .variables { background:#ffcf3f; color:black }
+  .couplings { background:#b5ecde; color:black }
+  .arithmtcs { background:#cccccc; color:black }
+</style>
+
+<img src='../media/refs/orca.png' width='150'/>
+<h2>An introduction to basic operations in Orca.</h2>
+
+<h3 id="basics">Basics</h3>
+
+<p>This section will teach the basics of playing a note and a sequence of notes.</p>
+
+<h3>Send a midi note</h3>
+
+<ul>
+	<li><code>D8</code>, will send a bang, every 8th frame.</li>
+	<li><code>:03C</code>, will send the <code>C</code> note, on the 3rd octave, to send <code>C#</code>, use the lowercase <code>3c</code>.</li>
+</ul>
+
+<pre>
+D8...
+.:03C</pre>
+
+<h3>Play a random note</h3>
+
+<ul>
+	<li><code>aRG</code>, will output a random value between <code>A</code> &amp; <code>G</code>, the rightside uppercase letter indicates an uppercase output.</li>
+</ul>
+
+<pre>
+D8.aRG.
+.:03D..
+</pre>
+
+<h3 id="make-a-melody">Make a melody</h3>
+
+<ul>
+	<li><code>04TCAFE</code>, will create a track of 4 notes, and output its first value.</li>
+</ul>
+
+<pre>
+D814TCAFE
+.:03A....
+</pre>
+
+<h3 id="play-the-melody">Play the melody</h3>
+
+<ul>
+	<li><code>8C4</code>, will count from <code>0</code> to <code>3</code>, at 1/8th speed.</li>
+</ul>
+
+<pre>
+.8C4.....
+D804TCAFE
+.:03C....
+</pre>
+
+<h3 id="logic">Logic</h3>
+
+<p>This section will teach the basics of automating logic decisions and changing the values of operators dynamically.</p>
+
+<h3 id="play-every-second-note">Play every second note</h3>
+
+<ul>
+	<li><code>2I6</code>, will increment to <code>6</code> at a rate of <code>2</code>.</li>
+</ul>
+
+<pre>
+.2I6.......
+D646TCAFEDG
+.:03D......
+</pre>
+
+<h3 id="play-a-note-with-an-offset">Play a note with an offset</h3>
+
+<ul>
+	<li><code>1AC</code>, will add <code>1</code> to <code>C</code>, to output <code>D</code>. To get <code>D#</code>, use the lowercase <code>d</code>, like <code>1Ac</code>.</li>
+</ul>
+
+<pre>
+D8.1AC.
+.:03D..
+</pre>
+
+<h3 id="play-a-sequence-back-and-forth">Play a sequence back and forth</h3>
+
+<ul>
+	<li>The combination of the output of <code>C6</code> into <code>B3</code> will bounce a value between 0 and 3 over 6 frames.</li>
+</ul>
+
+<pre>
+4C6......
+.4B3.....
+D414TCAFE
+.:03A....
+</pre>
+
+<h3 id="play-a-note-at-a-specific-interval">Play a note at a specific interval</h3>
+
+<ul>
+	<li><code>.I4</code>, will increment to <code>4</code>, at a rate of <code>1</code>.</li>
+	<li><code>.F2</code>, will bang only if leftside input is equal to <code>2</code>.</li>
+</ul>
+
+<pre>
+I4.....
+3F2.1AC
+..:03D.
+</pre>
+
+<h3 id="play-a-note-at-a-specific-frame">Play a note at a specific frame</h3>
+
+<ul>
+	<li><code>aCa</code>, will count to 10, at 1/10th of the speed.</li>
+	<li><code>.Ca</code>, will count to 10, at normal speed.</li>
+	<li><code>.f5</code>, will bang every 65th frame.</li>
+</ul>
+
+<pre>
+.aCa.
+..6F4
+Ca...
+.Y.f5
+</pre>
+
+<h3 id="projectors">Projectors</h3>
+
+<p>This section will teach the basics of creating new operators procedurally.</p>
+
+<h3 id="hold-a-moving-operator">Hold a moving operator</h3>
+
+<ul>
+	<li><code>E</code>, will travel further eastward, every frame.</li>
+	<li><code>H</code>, will stop a <code>E</code> from moving.</li>
+</ul>
+
+<pre>
+..H
+E..
+</pre>
+
+<h3 id="read-an-operator-at-position">Read an operator at position</h3>
+
+<ul>
+	<li><code>22O</code>, will get the operator <code>E</code> at the offset <code>2,2</code>.</li>
+</ul>
+
+<pre>
+22O...
+..E..H
+.....E
+</pre>
+
+<h3 id="write-an-operator-at-position">Write an operator at position</h3>
+
+<ul>
+	<li><code>22X</code>, will output the operator <code>E</code> at the offset <code>2,2</code>.</li>
+</ul>
+
+<pre>
+22XE.
+.....
+.....
+....E
+</pre>
+
+<h3 id="animate-a-projector">Animate a projector</h3>
+
+<ul>
+	<li><code>B8</code>, will bounce between <code>0</code> and <code>8</code>.</li>
+</ul>
+
+<pre>
+C...........
+.B4.........
+.1XE........
+........:03C
+........:03D
+........:03E
+........:03F
+........:03G
+</pre>
+
+<h3 id="variables">Variables</h3>
+
+<p>This section will teach the basics of storing accessing and combining that stored data.</p>
+
+
+<h3 id="write-a-variable">Write a variable</h3>
+
+<ul>
+	<li><code>aV5</code>, will store <code>5</code> in the variable <code>a</code>.</li>
+</ul>
+
+<pre>
+aV5
+</pre>
+
+<h3 id="read-a-variable">Read a variable</h3>
+
+<ul>
+	<li><code>Va</code>, will output the value of the variable <code>a</code>. Notice how variables always have to be written above where they are read.</li>
+</ul>
+
+<pre>
+.....Va
+.......
+aV5..Va
+.....5.
+.......
+aV6..Va
+.....6.
+</pre>
+
+<h3 id="read-3-variables">Read 3 variables</h3>
+
+<ul>
+	<li><code>3Kion</code>, will output the values of <code>i</code>, <code>o</code> &amp; <code>n</code>, side-by-side.</li>
+</ul>
+
+<pre>
+iV0.oV3.nVC
+...........
+3Kion......
+.:03C......
+</pre>
+
+<h3 id="carry-a-value-horizontally-and-vertically">Carry a value horizontally and vertically</h3>
+
+<ul>
+	<li><code>Y</code>, will output the west input, eastward.</li>
+	<li><code>J</code>, will output the north input, southward.</li>
+</ul>
+
+<pre>
+3..
+J..
+3Y3
+</pre>
+
+<h3 id="carry-a-bang">Carry a bang</h3>
+
+<ul>
+	<li>This method will allow you to bring bangs into tight spots.</li>
+</ul>
+
+<pre>
+D43Ka...
+.Y.:03C.
+</pre>
+
+<p>I hope this workshop has been enlightening, if you have questions or suggestions, please visit the <a href="https://llllllll.co/t/orca-live-coding-tool/17689">forum</a>, or the <a href="https://talk.lurk.org/channel/orca">chatroom</a>. Enjoy!</p>
+
+<h3>Base 36 Table</h3>
+
+<p>Orca operates on a <b>base of 36 increments</b>. Operators using numeric values will typically also operate on letters and convert them into values as per the following table. For instance <code>Do</code> will bang every 24th frame.</p>
+
+<table border='1'>
+	<tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>A</th><th>B</th></tr>
+	<tr><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
+	<tr><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th><th>K</th><th>L</th><th>M</th><th>N</th></tr>
+	<tr><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td></tr>
+	<tr><th>O</th><th>P</th><th>Q</th><th>R</th><th>S</th><th>T</th><th>U</th><th>V</th><th>W</th><th>X</th><th>Y</th><th>Z</th></tr>
+	<tr><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td>32</td><td>33</td><td>34</td><td>35</td></tr>
+</table>
+
+<h3>Transpose Table</h3>
+
+<p>The midi operator interprets any letter above the chromatic scale as a transpose value, for instance 3H, is equivalent to 4A.</p>
+
+<table border='1'>
+	<tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>A</th><th>B</th></tr>
+	<tr><td>_</td><td>_</td><td>_</td><td>_</td><td>_</td><td>_</td><td>_</td><td>_</td><td>_</td><td>_</td><td>A0</td><td>B0</td></tr>
+	<tr><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td></tr>
+	<tr><td>C0</td><td>D0</td><td>E0</td><td>F0</td><td>G0</td><td>A0</td><td>B0</td><td>C1</td><td>D1</td><td>E1</td><td>F1</td><td>G1</td></tr>
+	<tr><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td></tr>
+	<tr><td>A1</td><td>B1</td><td>C2</td><td>D2</td><td>E2</td><td>F2</td><td>G2</td><td>A2</td><td>B2</td><td>C3</td><td>D3</td><td>E3</td></tr>
+</table>
+
+<h3>Golf</h3>
+
+<p>Here are a few interesting snippets to achieve various arithmetic operations.</p>
+
+<table border='1'>
+	<tr><td><code>1X..<br />6I4.</code></td><td><b>Modulo</b><br />Will output the modulo of <code>6 % 4</code>.</td></tr>
+	<tr><td><code>cA1.<br />.dAZ</code></td><td><b>Uppercase</b><br />Will output uppercase C.</td></tr>
+	<tr><td><code>H...<br />CM1.</code></td><td><b>Lowercase</b><br />Will output lowercase C.</td></tr>
+	<tr><td><code>.L0.<br />..F0</code></td><td><b>Not Null</b><br />Will bang if L free input is not null.</td></tr>
+</table>
+
+<img src='../media/generic/orca.turnip.png' width='200' class='nodark' style='float:right'/>
+
+<ul>
+	<li><a href='https://100r.ca/site/orca.html' target='_blank'>Read Manual</a></li>
+	<li><a href='https://hundredrabbits.itch.io/orca' target='_blank'>Download Orca</a></li>
+	<li><a href='../etc/orca.tal.txt' target='_blank'>Graphical version</a>, Uxntal.</li>
+	<li><a href='https://git.sr.ht/~rabbits/orca' target='_blank'>Terminal version</a>, ANSI C.</li>
+	<li><a href='https://hundredrabbits.github.io/Orca' target='_blank'>Browser version</a>, Javascript</li>
+	<li><a href='https://llllllll.co/t/orca/22492' target='_blank'>Norns version</a>, Lua</li>
+</ul>
+
+
+<q>Orca is a wildly unique visual programming tool. It's also an inky black and
+seafoam green alphabet soup, pulsating to some species of broody electronic
+industrial throb.</q>
+
+<cite>Ivan Reese, <a href='https://futureofcoding.org/episodes/045' target='_blank'>The Future Of Coding</a></cite>
+
+<img src='../media/refs/band.png'/><ul><li><code>15M05</code> &mdash; Orca Uxn Release</li><li><code>14C11</code> &mdash; Orca Workshop Mila, Montreal</li><li><code>13V03</code> &mdash; Orca Workshop Foolab, Montreal</li><li><code>13J12</code> &mdash; Orca Workshop Algomech, Sheffield</li><li><code>12W13</code> &mdash; Orca Release</li><li><code>15M05</code> &mdash; Orca Uxn Release</li><li><code>14C11</code> &mdash; Orca Workshop Mila, Montreal</li><li><code>13V03</code> &mdash; Orca Workshop Foolab, Montreal</li><li><code>13J12</code> &mdash; Orca Workshop Algomech, Sheffield</li><li><code>12W13</code> &mdash; Orca Release</li><li><code>15M05</code> &mdash; Orca Uxn Release</li><li><code>14C11</code> &mdash; Orca Workshop Mila, Montreal</li><li><code>13V03</code> &mdash; Orca Workshop Foolab, Montreal</li><li><code>13J12</code> &mdash; Orca Workshop Algomech, Sheffield</li><li><code>12W13</code> &mdash; Orca Release</li></ul><p><b>incoming: </b><a href="alicef.html">alicef</a> <a href="azolla.html">azolla</a> <a href="orca_zine.html">orca zine</a> <a href="austria.html">austria</a> <a href="roms.html">roms</a> <a href="marabu.html">marabu</a> <a href="pilot.html">pilot</a> <a href="enfer.html">enfer</a> <a href="graphical.html" class="parent">graphical</a> <a href="norns.html">norns</a> <a href="studio.html">studio</a> <a href="events.html">events</a> <a href="2025.html">2025</a> <a href="2024.html">2024</a> <a href="2022.html">2022</a> <a href="2021.html">2021</a> <a href="goals.html">goals</a> <a href="merveilles.html">merveilles</a> <a href="alicef.html">alicef</a> <a href="azolla.html">azolla</a> <a href="orca_zine.html">orca zine</a> <a href="austria.html">austria</a> <a href="roms.html">roms</a> <a href="marabu.html">marabu</a> <a href="pilot.html">pilot</a> <a href="enfer.html">enfer</a> <a href="graphical.html" class="parent">graphical</a> <a href="norns.html">norns</a> <a href="studio.html">studio</a> <a href="events.html">events</a> <a href="2025.html">2025</a> <a href="2024.html">2024</a> <a href="2022.html">2022</a> <a href="2021.html">2021</a> <a href="goals.html">goals</a> <a href="merveilles.html">merveilles</a> <a href="alicef.html">alicef</a> <a href="azolla.html">azolla</a> <a href="orca_zine.html">orca zine</a> <a href="austria.html">austria</a> <a href="roms.html">roms</a> <a href="marabu.html">marabu</a> <a href="pilot.html">pilot</a> <a href="enfer.html">enfer</a> <a href="graphical.html" class="parent">graphical</a> <a href="norns.html">norns</a> <a href="studio.html">studio</a> <a href="events.html">events</a> <a href="2025.html">2025</a> <a href="2024.html">2024</a> <a href="2022.html">2022</a> <a href="2021.html">2021</a> <a href="goals.html">goals</a> <a href="merveilles.html">merveilles</a> <a href="alicef.html">alicef</a> <a href="azolla.html">azolla</a> <a href="orca_zine.html">orca zine</a> <a href="austria.html">austria</a> <a href="roms.html">roms</a> <a href="marabu.html">marabu</a> <a href="pilot.html">pilot</a> <a href="enfer.html">enfer</a> <a href="graphical.html" class="parent">graphical</a> <a href="norns.html">norns</a> <a href="studio.html">studio</a> <a href="events.html">events</a> <a href="2025.html">2025</a> <a href="2024.html">2024</a> <a href="2022.html">2022</a> <a href="2021.html">2021</a> <a href="goals.html">goals</a> <a href="merveilles.html">merveilles</a> <a href="alicef.html">alicef</a> <a href="azolla.html">azolla</a> <a href="orca_zine.html">orca zine</a> <a href="austria.html">austria</a> <a href="roms.html">roms</a> <a href="marabu.html">marabu</a> <a href="pilot.html">pilot</a> <a href="enfer.html">enfer</a> <a href="graphical.html" class="parent">graphical</a> <a href="norns.html">norns</a> <a href="studio.html">studio</a> <a href="2025.html">2025</a> <a href="2024.html">2024</a> <a href="2022.html">2022</a> <a href="2021.html">2021</a> <a href="goals.html">goals</a> <a href="merveilles.html">merveilles</a> </p></main>
+<footer>
+	<a href="uxn.html"><img src="../media/icon/uxn.png" alt="Uxn Powered"/></a> 
+	<a href="ethics.html"><img src="../media/icon/3arrows.png" alt="NoNazis!"/></a>
+	<a href="devine_lu_linvega.html">Devine Lu Linvega</a> <span> &bull; 2008-2025</span>
+	<div class="right"><a href="about.html#license">BY-NC-SA 4.0</a>
+		<a href="https://creativecommons.org/licenses/by-nc-sa/4.0" target="_blank"><img src="../media/icon/cc.png" alt="CreativeCommons"/></a>
+		<a href="https://webring.xxiivv.com/" target="_blank"><img src="../media/icon/rotonde.png" alt="Webring"/></a>
+		<a href="https://merveilles.town/@neauoire" rel="me" target="_blank"><img src="../media/icon/merveilles.png" alt="Merveilles"/></a>
+	</div>
+	<hr/>
+</footer>
+</body></html>

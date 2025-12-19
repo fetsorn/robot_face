@@ -1,0 +1,73 @@
+<!DOCTYPE html><html><head>
+<link href="../links/main.css" type="text/css" rel="stylesheet">
+<link href="../media/services/icon.png" type="image/png" rel="shortcut icon">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property='og:type' content='website'/>
+<meta property='og:site_name' content='XXIIVV'/>
+<meta property='og:description' content="By Devine Lu Linvega"/>
+<meta property='og:logo' content="https://wiki.xxiivv.com/media/services/rss.jpg"/>
+<meta property="og:title" content="uxn"/><meta property="og:url" content="https://wiki.xxiivv.com/site/uxn.html"/><meta property="og:image" content="https://wiki.xxiivv.com/media/diary/739.jpg"/><title>XXIIVV &mdash; uxn</title></head><body>
+<header><a href="home.html"><img alt="XXIIVV" src="../media/icon/xxiivv_cursive.png" width="200"></a></header>
+<nav><ul><li><a href="paper_computing.html">paper computing</a></li><li><a href="ternary_computing.html">ternary computing</a></li><li><a href="parallel_computing.html">parallel computing</a></li><li><a href="reversible_computing.html">reversible computing</a></li><li><a href="programming.html">programming</a></li><li><a href="virtual_machines.html" class="parent">virtual machines</a></li></ul><ul><li><a href="subleq.html">subleq</a></li><li><a href="brainfuck.html">brainfuck</a></li><li><a href="chip8.html">chip8</a></li><li><a href="uxn.html" class="self">uxn</a></li><li><a href="secd.html">secd</a></li></ul><ul><li><a href="uxntal.html">uxntal</a></li><li><a href="varvara.html">varvara</a></li><li><a href="porporo.html">porporo</a></li></ul></nav>
+<main><figure><img alt="Uxn Sticker" src="../media/diary/739.jpg"><figcaption>Uxn Sticker<span class="right">15C06</span></figcaption></figure><h2>Uxn is the virtual machine living at the heart of the Hundred Rabbits ecosystem.</h2>
+
+<img src='../media/generic/uxn.png' width='200' style='float:right'/>
+
+<p>The <b>virtual machine</b>, programmable in <a href='uxntal.html'>Uxntal</a>,
+is a <a href='devlog.html'>portability layer</a> and an attempt at crafting a comfortable bedrock for personal computing that is capable of hosting a variety of small interactive graphical software. It is powering this <a
+href='about.html'>wiki</a>.</p>
+
+<ul>
+	<li><b>Uxn Instructions</b>: <a href='uxntal.html'>Reference</a>, <a href='https://git.sr.ht/~rabbits/uxn-utils/tree/main/item/cli/opctest/src/opctest.tal' target='_blank'>Tests</a></li>
+	<li><b>Varvara Devices</b>: <a href='varvara.html'>Reference</a>, <a href='https://git.sr.ht/~rabbits/uxn/tree/main/item/projects/examples/devices' target='_blank'>Tests</a></li>
+	<li><b>Emulators</b>: <a href='../etc/uxn11.c.txt' target='_blank'>x11</a>, <a href='https://git.sr.ht/~rabbits/uxn' target='_blank'>sdl2</a>, <a href='https://github.com/randrew/uxn32' target='_blank'>win32</a>, <a href='https://git.sr.ht/~rabbits/uxn5' target='_blank'>html5</a>, <a href='https://github.com/hundredrabbits/awesome-uxn' target='_blank'>etc..</a></li>
+</ul>
+
+<h3 id='setup'>Quick Setup</h3>
+
+<p>To get started, equip yourself with an assembler to convert tal source files
+into rom binary files, and an emulator to evaluate the rom files. The
+system below includes the <a href='varvara.html#console'>Console
+device</a>:</p>
+
+<pre>
+<i># Build the emulator</i>
+<b>cc</b> <a href='../etc/uxnmin.c.txt'>uxnmin.c</a> -o uxnmin
+
+<i># Build the assembler</i>
+<b>xxd </b>-r -p <a href='../etc/drifloon.rom.txt'>uxnasm.rom.txt</a> uxnasm.rom
+
+<i># Assemble a tal file</i>
+<b>cat</b> <a href='../etc/opctest.tal.txt'>opctest.tal</a> | <b>uxnmin</b> uxnasm.rom > opctest.rom
+
+<i># Run a rom file</i>
+<b>uxnmin</b> opctest.rom
+</pre>
+
+<img src='../media/generic/varvara.chill.png' width='180' style='float:left;margin-right:30px'/>
+
+<ul>
+	<li><b>Communities</b>: 
+		<a href='https://lists.sr.ht/~rabbits/uxn' target='_blank'>Mailing List</a> &bull;
+		<a href='https://llllllll.co/t/uxn-virtual-computer/46103' target='_blank'>Forum</a> 
+	</li>
+	<li><b>Chat</b>: 
+		#uxn on irc.libera.chat &bull;  <a href='https://discord.gg/QKapkAxsg9' target='_blank'>Catlang Discord</a> 
+	</li>
+	<li>Original illustrations by <a href='https://kokorobot.ca/' target='_blank'>Rekka Bellum</a>.</li>
+</ul>
+
+<figure><img alt="Rostiger's Uxn Zine" src="../media/diary/804.jpg"><figcaption><a href="uxntal.html">uxntal</a> &mdash; Rostiger's Uxn Zine<span class="right">16X08</span></figcaption></figure><figure><img alt="The Sound Of Plumpkins" src="../media/diary/776.jpg"><figcaption><a href="varvara.html">varvara</a> &mdash; The Sound Of Plumpkins<span class="right">16C06</span></figcaption></figure><ul><li><code>17P04</code> &mdash; Uxn is frozen.</li><li><code>15B13</code> &mdash; Uxn is born!</li><li><code>17P04</code> &mdash; Uxn is frozen.</li><li><code>15B13</code> &mdash; Uxn is born!</li><li><code>17P04</code> &mdash; Uxn is frozen.</li><li><code>15B13</code> &mdash; Uxn is born!</li></ul><p><b>incoming: </b><a href="forth.html">forth</a> <a href="macintosh.html">macintosh</a> <a href="ufx_format.html">ufx format</a> <a href="ulz_format.html">ulz format</a> <a href="uxntal.html">uxntal</a> <a href="varvara.html">varvara</a> <a href="playdate.html">playdate</a> <a href="oscean.html">oscean</a> <a href="devine_lu_linvega.html">devine lu linvega</a> <a href="events.html">events</a> <a href="now_lie_in_it.html">now lie in it</a> <a href="2024.html">2024</a> <a href="2023.html">2023</a> <a href="2022.html">2022</a> <a href="2021.html">2021</a> <a href="hundred_rabbits.html">hundred rabbits</a> <a href="forth.html">forth</a> <a href="macintosh.html">macintosh</a> <a href="ufx_format.html">ufx format</a> <a href="ulz_format.html">ulz format</a> <a href="uxntal.html">uxntal</a> <a href="varvara.html">varvara</a> <a href="playdate.html">playdate</a> <a href="oscean.html">oscean</a> <a href="devine_lu_linvega.html">devine lu linvega</a> <a href="events.html">events</a> <a href="now_lie_in_it.html">now lie in it</a> <a href="2024.html">2024</a> <a href="2023.html">2023</a> <a href="2022.html">2022</a> <a href="2021.html">2021</a> <a href="hundred_rabbits.html">hundred rabbits</a> <a href="forth.html">forth</a> <a href="macintosh.html">macintosh</a> <a href="ufx_format.html">ufx format</a> <a href="ulz_format.html">ulz format</a> <a href="uxntal.html">uxntal</a> <a href="varvara.html">varvara</a> <a href="playdate.html">playdate</a> <a href="oscean.html">oscean</a> <a href="devine_lu_linvega.html">devine lu linvega</a> <a href="events.html">events</a> <a href="now_lie_in_it.html">now lie in it</a> <a href="2024.html">2024</a> <a href="2023.html">2023</a> <a href="2022.html">2022</a> <a href="2021.html">2021</a> <a href="hundred_rabbits.html">hundred rabbits</a> <a href="forth.html">forth</a> <a href="macintosh.html">macintosh</a> <a href="ufx_format.html">ufx format</a> <a href="ulz_format.html">ulz format</a> <a href="uxntal.html">uxntal</a> <a href="varvara.html">varvara</a> <a href="playdate.html">playdate</a> <a href="oscean.html">oscean</a> <a href="devine_lu_linvega.html">devine lu linvega</a> <a href="events.html">events</a> <a href="now_lie_in_it.html">now lie in it</a> <a href="2024.html">2024</a> <a href="2023.html">2023</a> <a href="2022.html">2022</a> <a href="2021.html">2021</a> <a href="hundred_rabbits.html">hundred rabbits</a> <a href="forth.html">forth</a> <a href="macintosh.html">macintosh</a> <a href="ufx_format.html">ufx format</a> <a href="ulz_format.html">ulz format</a> <a href="uxntal.html">uxntal</a> <a href="varvara.html">varvara</a> <a href="playdate.html">playdate</a> <a href="oscean.html">oscean</a> <a href="devine_lu_linvega.html">devine lu linvega</a> <a href="now_lie_in_it.html">now lie in it</a> <a href="2024.html">2024</a> <a href="2023.html">2023</a> <a href="2022.html">2022</a> <a href="2021.html">2021</a> <a href="hundred_rabbits.html">hundred rabbits</a> </p></main>
+<footer>
+	<a href="uxn.html"><img src="../media/icon/uxn.png" alt="Uxn Powered"/></a> 
+	<a href="ethics.html"><img src="../media/icon/3arrows.png" alt="NoNazis!"/></a>
+	<a href="devine_lu_linvega.html">Devine Lu Linvega</a> <span> &bull; 2008-2025</span>
+	<div class="right"><a href="about.html#license">BY-NC-SA 4.0</a>
+		<a href="https://creativecommons.org/licenses/by-nc-sa/4.0" target="_blank"><img src="../media/icon/cc.png" alt="CreativeCommons"/></a>
+		<a href="https://webring.xxiivv.com/" target="_blank"><img src="../media/icon/rotonde.png" alt="Webring"/></a>
+		<a href="https://merveilles.town/@neauoire" rel="me" target="_blank"><img src="../media/icon/merveilles.png" alt="Merveilles"/></a>
+	</div>
+	<hr/>
+</footer>
+</body></html>

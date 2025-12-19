@@ -1,0 +1,85 @@
+<h2>Flick is a point-n-click engine.</h2>
+
+<p>Flick is an implementation of Increpare's <a href='https://www.flickgame.org'
+target='_blank'>Flickgame</a> designed to work on <a
+href='varvara.html'>Varvara</a>. The entire idea relies on navigating slides
+based on what color is clicked on to create minimal point-n-click adventures
+that can easily be shared.</p>
+
+<h3>Manual</h3>
+
+<p>Flick has 4 tools, a <b>pointer</b> that can be used to test the game, a
+<b>brush</b> that paints pixels of the selected color, a <b>link brush</b>
+which only paints pixels of the link color without touching the base colors,
+and a <b>wipe tool</b> which removes the picked color from the scene. Below the
+scene previews under the canvas, is the <a href='#links'>links</a> and <a
+href='#locks'>locks</a> timelines.</p>
+
+<p>Scenes can be copied with <kbd>ctrl+c</kbd> and pasted with <kbd>ctrl+v</kbd>.
+A <a href='icn_format.html'>1-bit</a> image with the size 28x19 created with <a
+href='noodle.html'>Noodle</a> can be pasted <kbd>ctrl+shift+v</kbd>.</p>
+
+<h4 id='links'>Links</h4>
+
+<p>Links enable colors to be used for moving between scenes, a link color must be
+selected for new links to be created. Clicking on the eye icon toggles between
+pausing upon entering the scene, and automatically changing to the next scene
+after a delay of 8 ticks at 60fps.</p>
+
+<h4 id='locks'>Locks</h4>
+
+<p>Locks can disable a link until a scene has been visited. It's useful for
+locking events behind certain actions, for example, waiting for a key to be
+collected before a door can open.</p>
+
+<p>The viewer application updates a value that is holding the visited scenes, and
+each link color holds the required scenes that need to be visited in order for
+that link color to be enabled.</p>
+
+<h3 id='build'>Build</h3>
+
+<p>Your flick project is saved as a file named <code>project.flick</code>, which
+contains the slides in the <a href='#format'>flick format</a>. You can use <a
+href='https://rabbits.srht.site/flick/flickbuild.rom' target='_blank'>this
+tool</a> to convert a project file into a <a href='varvara.html'>playable
+rom</a> that will run on Uxn.</p>
+
+<pre>
+uxnemu flick.rom      <i># Draw something, to create project.flick</i>
+uxncli flickbuild.rom <i># Run converter, to create project.rom</i>
+</pre>
+
+<p> After running the converter, you should see a <code>project.rom</code>
+file, next to your <code>project.flick</code> file. To get a web playable link,
+open the rom file in <a href='https://rabbits.srht.site/uxn5/'
+target='_blank'>uxn5</a>, and click <b>Share</b>.</p>
+
+<h3 id='format'>Format</h3>
+
+<p>The project file is a series of 16 scenes of 16384 bytes each. Each scene is
+made of 2-bit canvas data stored as <a href='chr_format.html'>CHR tiles</a>,
+followed by 2 bytes holding the scene number for each link color, and 3 bytes for
+the RGB values of the scene's links colors.</p>
+
+<pre>
+Scene[0x4000]
+	Canvas[0x3e80, 0x28 * 0x19 * 0x10]
+		( 1000 chr tiles, 16 bytes each  )
+	Metadata[0x0180]
+		link1: 1 byte[0x00-0x0f]
+		link2: 1 byte[0x00-0x0f]
+		R: 1 byte, hb color2r[0x0-0xf], lb color3r[0x0-0xf]
+		G: 1 byte, hb color2g[0x0-0xf], lb color3g[0x0-0xf]
+		B: 1 byte, hb color2b[0x0-0xf], lb color3b[0x0-0xf]
+		lock1: 2 bytes[0x0000-0xffff]
+		lock2: 2 bytes[0x0000-0xffff]
+		time: 1 byte[0xff]
+		... unused metadata
+</pre>
+
+<ul>
+	<li><a href='../etc/flick.tal.txt'>Source</a>, Uxntal</li>
+	<li><a href='../etc/flickbuild.tal.txt'>Source</a>(converter), Uxntal</li>
+	<li><a href='https://git.sr.ht/~rabbits/flick' target='_blank'>Repository</a></li>
+</ul>
+

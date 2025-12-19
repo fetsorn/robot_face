@@ -1,0 +1,17 @@
+bin/
+tmp/
+c/
+t/
+.DS*
+*jpg~
+*png~
+*gif~
+*.kra
+
+.wallpaper
+.theme
+.snarf
+*.rom
+*.rom.sym
+
+

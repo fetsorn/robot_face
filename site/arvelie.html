@@ -1,0 +1,64 @@
+<!DOCTYPE html><html><head>
+<link href="../links/main.css" type="text/css" rel="stylesheet">
+<link href="../media/services/icon.png" type="image/png" rel="shortcut icon">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property='og:type' content='website'/>
+<meta property='og:site_name' content='XXIIVV'/>
+<meta property='og:description' content="By Devine Lu Linvega"/>
+<meta property='og:logo' content="https://wiki.xxiivv.com/media/services/rss.jpg"/>
+<meta property="og:title" content="arvelie"/><meta property="og:url" content="https://wiki.xxiivv.com/site/arvelie.html"/><meta property="og:image" content="https://wiki.xxiivv.com/media/diary/196.jpg"/><title>XXIIVV &mdash; arvelie</title></head><body>
+<header><a href="home.html"><img alt="XXIIVV" src="../media/icon/xxiivv_cursive.png" width="200"></a></header>
+<nav><ul><li><a href="logic.html">logic</a></li><li><a href="arithmetic.html">arithmetic</a></li><li><a href="geometry.html">geometry</a></li><li><a href="astronomy.html">astronomy</a></li><li><a href="language.html">language</a></li><li><a href="computation.html">computation</a></li><li><a href="hardware.html">hardware</a></li><li><a href="time.html" class="parent">time</a></li></ul><ul><li><a href="arvelie.html" class="self">arvelie</a></li><li><a href="neralie.html">neralie</a></li><li><a href="death.html">death</a></li></ul><ul></ul></nav>
+<main><figure><img alt="Neralie" src="../media/diary/196.jpg"><figcaption>Neralie<span class="right">11O02</span></figcaption></figure><h2>Arvelie is an alphabetic date format.</h2>
+
+<p>The <b>Arvelie calendar</b> has <b>26 months</b> of <b>14 days</b> each.</p>
+
+<p>Each month has <b>2 weeks</b> of <b>7 days</b>, and each month's name is one of the 26 letters of this alphabet. The 365th day of the year is the <i>Year Day</i>(+00), preceded by the <i>Leap Day</i>(+01) on leap years. The year zero defines when the journaling begins. For example, this <a href='oscean.html'>wiki</a> was initiated in 2006, which is its year 0. The arvelie date 13A05, is equivalent to January 6th of the 14th year.</p>
+<p>The date format is principaly used as part of the daily logs recorded through the <a href='oscean.html'>Oscean</a> systems, but it was also adopted by others and can be found <a href='https://esoteric.codes' target='_blank'>in the wild</a>.</p>
+
+<ul>
+	<li><b>01D06</b> 2007-02-18</li>
+	<li><b>02A00</b> 2008-01-01</li>
+	<li><b>03F10</b> 2009-03-22</li>
+	<li><b>14+01</b> 2020-12-31</li>
+</ul>
+
+<p>To calculate the <i>day of the year</i>, convert the month's letter to a value, starting with 0 for A, multiply by 14 and add the day of the month. For example, J05 is equal to <code>(+ 5 (* 9 14))</code>, or 131. Arvelie dates are often accompanied with <a href='neralie.html'>Neralie</a> time.</p>
+
+<p>Arvelie time can be implemented in a few lines of <a href='uxntal.html'>Uxntal</a> like:</p>
+
+<pre>
+@emit-arv ( doty* year* -- )
+	#07d6 SUB2 NIP
+	( year ) emit-dec
+	( month ) DUP2 #000e DIV2 NIP #11 ADD emit-num
+	( digit3 ) #000e [ DIV2k MUL2 SUB2 ] NIP
+@emit-dec ( byte -- )
+	DUP #0a DIV emit-num
+	#0a DIVk MUL SUB
+@emit-num ( num -- )
+	LIT "0 ADD #18 DEO
+JMP2r
+</pre>
+
+<ul>
+	<li><a href='https://git.sr.ht/~rabbits/uxn-utils/tree/main/item/cli/arvelie/arvelie.tal' target='_blank'>Uxntal Implementation</a></li>
+	<li><a href='https://en.wikipedia.org/wiki/International_Fixed_Calendar' target='_blank'>13 Month Calendar</a></li>
+	<li><a href='http://thumbcalendar.com' target='_blank'>Thumb Calendar</a></li>
+	<li><a href='https://davidseah.com/node/compact-calendar' target='_blank'>Compact Calendar</a></li>
+</ul>
+
+<ul><li><code>12B02</code> &mdash; Arvelie Calendar</li><li><code>12B02</code> &mdash; Arvelie Calendar</li><li><code>12B02</code> &mdash; Arvelie Calendar</li></ul><p><b>incoming: </b><a href="oscean.html">oscean</a> <a href="events.html">events</a> <a href="now.html">now</a> <a href="2025.html">2025</a> <a href="oscean.html">oscean</a> <a href="events.html">events</a> <a href="now.html">now</a> <a href="2025.html">2025</a> <a href="oscean.html">oscean</a> <a href="events.html">events</a> <a href="now.html">now</a> <a href="2025.html">2025</a> <a href="oscean.html">oscean</a> <a href="events.html">events</a> <a href="now.html">now</a> <a href="2025.html">2025</a> <a href="oscean.html">oscean</a> <a href="events.html">events</a> <a href="now.html">now</a> <a href="2025.html">2025</a> </p></main>
+<footer>
+	<a href="uxn.html"><img src="../media/icon/uxn.png" alt="Uxn Powered"/></a> 
+	<a href="ethics.html"><img src="../media/icon/3arrows.png" alt="NoNazis!"/></a>
+	<a href="devine_lu_linvega.html">Devine Lu Linvega</a> <span> &bull; 2008-2025</span>
+	<div class="right"><a href="about.html#license">BY-NC-SA 4.0</a>
+		<a href="https://creativecommons.org/licenses/by-nc-sa/4.0" target="_blank"><img src="../media/icon/cc.png" alt="CreativeCommons"/></a>
+		<a href="https://webring.xxiivv.com/" target="_blank"><img src="../media/icon/rotonde.png" alt="Webring"/></a>
+		<a href="https://merveilles.town/@neauoire" rel="me" target="_blank"><img src="../media/icon/merveilles.png" alt="Merveilles"/></a>
+	</div>
+	<hr/>
+</footer>
+</body></html>

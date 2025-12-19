@@ -1,0 +1,48 @@
+<!DOCTYPE html><html><head>
+<link href="../links/main.css" type="text/css" rel="stylesheet">
+<link href="../media/services/icon.png" type="image/png" rel="shortcut icon">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property='og:type' content='website'/>
+<meta property='og:site_name' content='XXIIVV'/>
+<meta property='og:description' content="By Devine Lu Linvega"/>
+<meta property='og:logo' content="https://wiki.xxiivv.com/media/services/rss.jpg"/>
+<meta property="og:title" content="manifest"/><meta property="og:url" content="https://wiki.xxiivv.com/site/manifest.html"/><meta property="og:image" content="https://wiki.xxiivv.com/media/services/rss.jpg"/><title>XXIIVV &mdash; manifest</title></head><body>
+<header><a href="home.html"><img alt="XXIIVV" src="../media/icon/xxiivv_cursive.png" width="200"></a></header>
+<nav><ul><li><a href="roms.html">roms</a></li><li><a href="utilities.html">utilities</a></li><li><a href="libraries.html" class="parent">libraries</a></li><li><a href="games.html">games</a></li><li><a href="toys.html">toys</a></li><li><a href="bitrot.html">bitrot</a></li></ul><ul><li><a href="snarf.html">snarf</a></li><li><a href="symbols.html">symbols</a></li><li><a href="metadata.html">metadata</a></li><li><a href="manifest.html" class="self">manifest</a></li><li><a href="indental.html">indental</a></li><li><a href="tablatal.html">tablatal</a></li></ul><ul></ul></nav>
+<main><h2>Manifest exposes a rom's features.</h2>
+
+<p>A manifest is a simple data structure that allows Varvara applications to specify what feature can be reached by shortcuts.</p>
+
+<p>The <code>manifest.tal</code> is a support library created to this end. You can see support coverage <a href='roms.html'>here</a>, it is also used in the definition of applications in <a href='potato.html'>Potato</a>.</p>
+
+<pre>
+@manifest
+	04 "Application $1
+		01 'n :file-new "New $1
+		01 'r :file-rename "Rename $1
+		01 'o :file-open "Open $1
+		01 's :file-save "Save $1
+	03 "Edit $1
+		01 'c :edit-copy "Copy $1
+		01 'v :edit-paste "Paste $1
+		01 'x :edit-cut "Cut $1
+	02 "Select $1
+		00 1b :select-reset "Reset $1
+		01 'a :select-all "All $1
+	$1
+</pre>
+
+<ul></ul><p><b>incoming: </b><a href="roms.html">roms</a> <a href="metadata.html">metadata</a> <a href="2022.html">2022</a> <a href="roms.html">roms</a> <a href="metadata.html">metadata</a> <a href="2022.html">2022</a> <a href="roms.html">roms</a> <a href="metadata.html">metadata</a> <a href="2022.html">2022</a> <a href="roms.html">roms</a> <a href="metadata.html">metadata</a> <a href="2022.html">2022</a> <a href="roms.html">roms</a> <a href="metadata.html">metadata</a> <a href="2022.html">2022</a> </p></main>
+<footer>
+	<a href="uxn.html"><img src="../media/icon/uxn.png" alt="Uxn Powered"/></a> 
+	<a href="ethics.html"><img src="../media/icon/3arrows.png" alt="NoNazis!"/></a>
+	<a href="devine_lu_linvega.html">Devine Lu Linvega</a> <span> &bull; 2008-2025</span>
+	<div class="right"><a href="about.html#license">BY-NC-SA 4.0</a>
+		<a href="https://creativecommons.org/licenses/by-nc-sa/4.0" target="_blank"><img src="../media/icon/cc.png" alt="CreativeCommons"/></a>
+		<a href="https://webring.xxiivv.com/" target="_blank"><img src="../media/icon/rotonde.png" alt="Webring"/></a>
+		<a href="https://merveilles.town/@neauoire" rel="me" target="_blank"><img src="../media/icon/merveilles.png" alt="Merveilles"/></a>
+	</div>
+	<hr/>
+</footer>
+</body></html>

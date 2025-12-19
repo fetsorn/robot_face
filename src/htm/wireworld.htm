@@ -1,0 +1,28 @@
+<h2>Wireworld is a turing-complete cellular automaton that resembles simulating wires and transistors.</h2>
+
+<p>Wireworld uses what is called the <a href='game_of_life.html'>Moore neighborhood</a>, which means that in the rules above, neighboring means one cell away in any direction, both orthogonal and diagonal. </p>
+
+<iframe height='256' width='512' src="../etc/uxn5/index.html#r=f6ABRYAGN6AH_oAIN6AHxoAKN6APxoAMN6ACAIAiN6ABAIAkN6ABg4AgN6ABooCQN6ACJICAN2ACO2AC1GAD6oABYAQJAABXaXJld29ybGQKQ2VsbHVhciBBdXRvbWF0YQpCeSBEZXZpbmUgTHUgTGludmVnYQoyNyBBcHIgMjAySzUAAKAAlhYJIAAWoAABEAggAA6gAwCBgPsTHCAAA2AA4ABgA7WAlhYgAAEAgJQ2oAAZKyAAM4AAEICWFoABCoAACBqPgJI2gAM_gJSABRgnJ2AAnhRPCSAABCIiAgADBQJgAJdgAd8AgiQPAwaAAQkgAAWAAWADUQaAAoELBgJgA0UGgAOBFxoDYAM5BoAFCSAAB2ADC6AAlhcCAICCNgaAIAmAjwQC-AaACIEJBgF2AoABiQODSwIFgAKCCwUCYAL5gASCFwUDYALtgAiAI0oDYAFHAgAEoAAABSQEgGA_OKAFpjhsYP_tFWygBY6ALDegIAAGgCUTj6BAAAaAFBMGzyZg_9CvFGAASY-AAAggABagAACAMD-AKDeDCBMqN0bAL1dPb6AQADgVAYog_8giQoAGILkioAJ4NKACwTSvOKACeDWgAABvOaACwTVsBiAAAwMDbIPoBwIigAJsBoACgwsdAWwGgAEJIABhAsAAJoABGWD_UqAAATmUgAMJDEEhgwYAFIENAyZg_zaHG4MVAwFg_yCUMS_PgAIIT4ABCB0GGAFsAwNsoAEmF6AACCaAKDeAKjegBY6ALDegAS8XoAIvF6ADLxeA64DoKheAKjeAAKABLhegAC4XAQYg__MCbKAlpqAFpqAAACc1ISGqIP_1IiJg_rqEMgAYgFACgC4Xg1QpCACgAAAmoAJ4NDgUj4AACCAAFiagAD88gDA_gCg3JoA2P4AqN0bAL1dCgEor1iIibIABoBAQYP5kgAGgEQ9g_lyAAqASD2D-VIADoBMPYP5MgAGgFBBg_kSAHxMRYP48gAGgEhFg_jSAAaATEWD-LIMfKCSAAaAVEGD-HIABoBYQYP4UgAGgFw9g_gyAAaAYDmD-BIABoBkNYP38gAcDDGD99IAXAwtg_eyAFwsLYP3kgAGgGgtg_dyALwMKYP3UgA8DCmD9zIA3Awlg_cSAPwMIYP28gEcDB2D9tIBfAxFg_ayAXwMSYP2kgF8DE2D9nIBnAxRg_ZSAdwMVYP2MgFcDFWD9hICHAxZg_XyAhwMWYP10gG8CFmD9gP8DGRdg_YD_BBkYYP1cgKdCGWD9VGyAAZCAAISAMD-gBZY4gCw3oAAogCg3oAAIgCo3oAEvFwgEEWwGgAAQCSAAAgJsgAARgEBgABGAkjaAEjOAlIAFB6BAABAYoAWGgTwAAIE8EQCAKjeALxdsgMDg8PjgEAB8_oAAAnwAZoIABwBGZnZ-dmZG" style='border:0;width:512px;height:256px' allowfullscreen></iframe>
+
+<h3>Rules</h3>
+
+<ol>
+	<li><kbd class='wire head'>head</kbd>, becomes <kbd class='wire tail'>tail</kbd></li>
+	<li><kbd class='wire tail'>tail</kbd>, becomes <kbd class='wire conductor'>conductor</kbd></li>
+	<li><kbd class='wire conductor'>conductor</kbd>, becomes <kbd class='wire head'>head</kbd> with 1 or 2 <kbd class='wire head'>heads</kbd> neighbors.</li>
+</ol>
+
+<img src='../media/refs/wireworld.jpg'/>
+
+<ul>
+	<li><a href='../etc/wireworld.tal.txt' target='_blank'>view source</a>, uxntal</li>
+	<li><a href='https://www.quinapalus.com/wi-index.html' target='_blank'>documentation</a></li>
+	<li><a href='https://web.archive.org/web/20170827214331/http://karlscherer.com/Wireworld.html' target='_blank'>logic gates</a></li>
+	<li><a href='https://en.wikipedia.org/wiki/Domino_computer' target='_blank'>domino computers</a></li>
+</ul>
+
+<style>
+	.head { border-color: #ee6262; }
+	.tail { border-color: pink; }
+	.conductor { border-color: #7171ff; }
+</style>
