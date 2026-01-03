@@ -1,0 +1,21 @@
+let me tell you how I migrated from Electron to Tauri.
+
+if you don't want to read this long, you can also [hire]() me and I will do the migration for you. Props if you are FOSS and pay well.
+
+First of all let's say why tauri might not be the silver bullet you imagine.
+
+ - on electron you can build for everything from linux, on tauri you must build for each platform separately
+ - on tauri linux webview doesn't work
+ - on tauri mobile many plugins do not work
+ - i just duplicate code in javascript and rust
+
+ if you still want to migrate, let's 
+
+ first of all, even before move to tauri, evenor ran in the browser, in a server and in electron, so my app has this API isolation architecture which allows me to separate ui and main. 
+
+ with a proper separation, all you need to do is just implement the API in rust. you might want to think about
+  - temp dir
+  - how tauri treats data dir (doesn't create it)
+  - managine State in tauri
+  - rewriting your js code to tauri structs with traits
+  - writing custom mobile plugins for things you need OR just not doing them, like "insert things I cancelled in ios"
