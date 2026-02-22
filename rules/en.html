@@ -193,10 +193,30 @@
             .sheet-row { flex-direction: column; gap: 2px; }
             .sheet-label { min-width: auto; }
         }
+        .lang-switch {
+            text-align: right;
+            margin-bottom: 16px;
+            font-size: 0.9em;
+        }
+        .lang-switch a {
+            color: var(--accent);
+            text-decoration: none;
+            padding: 4px 10px;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+        }
+        .lang-switch a:hover {
+            background: rgba(139, 111, 78, 0.08);
+        }
+        .lang-switch span {
+            padding: 4px 10px;
+            font-weight: 600;
+        }
     </style>
 </head>
 <body>
     <div class="page">
+        <div class="lang-switch"><a href="ru.html">RU</a> <span>EN</span></div>
         <h1>City Limits</h1>
         <p class="tagline">A storytelling game in real cities. No dice, no prep.</p>
 
